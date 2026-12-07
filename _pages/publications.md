@@ -8,12 +8,12 @@ nav_order: 2
 
 <!-- _pages/publications.md -->
 <!-- Entries are grouped by the custom `category` field in papers.bib
-     (category = {conference}, {workshop}, or {review}).
+     (category = {conference}, {workshop}, or {preprint}).
      A section is only rendered if it has at least one matching entry. -->
 
 {% capture conference_count %}{% bibliography_count --query @*[category=conference] %}{% endcapture %}
 {% capture workshop_count %}{% bibliography_count --query @*[category=workshop] %}{% endcapture %}
-{% capture review_count %}{% bibliography_count --query @*[category=review] %}{% endcapture %}
+{% capture preprint_count %}{% bibliography_count --query @*[category=preprint] %}{% endcapture %}
 
 {% if conference_count != "0" %}
 
@@ -39,13 +39,13 @@ nav_order: 2
 
 {% endif %}
 
-{% if review_count != "0" %}
+{% if preprint_count != "0" %}
 
-## Under Review
+## Preprints
 
 <div class="publications">
 
-{% bibliography --query @*[category=review] %}
+{% bibliography --query @*[category=preprint] %}
 
 </div>
 
